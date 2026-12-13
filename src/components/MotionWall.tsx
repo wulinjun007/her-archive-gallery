@@ -6,8 +6,13 @@ import { assetUrl } from '../lib/media'
 export function MotionWall() {
   const [activeYouTube, setActiveYouTube] = useState<Record<string, boolean>>({})
 
+  const [leadReel, ...liveReels] = MOTION_REELS
+
   return (
-    <section id="motion-wall" className="mt-24 border-t border-[var(--hairline)] pt-16">
+    <section
+      id="motion-wall"
+      className="mt-24 scroll-mt-40 border-t border-[var(--hairline)] pt-16"
+    >
       <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="tabular-nums text-xs font-medium tracking-[0.16em] text-[var(--accent)]">
@@ -22,16 +27,46 @@ export function MotionWall() {
         </p>
       </div>
 
-      {/* Local HTML5 <video> clips */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {MOTION_REELS.map((reel, idx) => (
-          <article
-            key={reel.id}
-            className={`flex flex-col ${idx === 0 ? 'md:col-span-2 lg:col-span-2' : ''}`}
+      {/* Row 1: Widescreen Coastal Feature + Editorial Caption (zero orphan cols) */}
+      {leadReel && (
+        <article className="mb-8 grid items-end gap-6 lg:grid-cols-[1.45fr_0.55fr]">
+          <div
+            className="relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--bg-elevated)]"
+            style={{ aspectRatio: '16 / 9', boxShadow: 'var(--shadow-frame)' }}
           >
+            <video
+              src={assetUrl(leadReel.videoSrc)}
+              poster={assetUrl(leadReel.posterSrc)}
+              controls
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="lg:pb-2">
+            <p className="tabular-nums text-[11px] tracking-[0.14em] text-[var(--accent)]">
+              MOTION LEAD · {leadReel.duration}
+            </p>
+            <h3 className="font-editorial mt-2 text-2xl font-normal text-[var(--ink-primary)]">
+              {leadReel.title}
+            </h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {leadReel.caption}
+            </p>
+            <p className="mt-3 text-xs text-[var(--ink-tertiary)]">{leadReel.location}</p>
+          </div>
+        </article>
+      )}
+
+      {/* Row 2: Balanced 3-Column Apple Live Photo Trio */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {liveReels.map((reel) => (
+          <article key={reel.id} className="flex flex-col">
             <div
               className="relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--bg-elevated)]"
-              style={{ aspectRatio: idx === 0 ? '16 / 9' : '4 / 5', boxShadow: 'var(--shadow-frame)' }}
+              style={{ aspectRatio: '4 / 5', boxShadow: 'var(--shadow-frame)' }}
             >
               <video
                 src={assetUrl(reel.videoSrc)}
@@ -41,7 +76,7 @@ export function MotionWall() {
                 loop
                 playsInline
                 preload="metadata"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2 px-1">
@@ -86,7 +121,7 @@ export function MotionWall() {
                       src={assetUrl(film.posterSrc)}
                       alt={film.title}
                       loading="lazy"
-                      className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.02] group-hover:opacity-90"
+                      className="h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-[1.02] group-hover:opacity-95"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                     <span className="absolute flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-[#1d1d1f] shadow-lg transition group-hover:scale-105">

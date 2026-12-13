@@ -3,7 +3,7 @@
 :root {
   --bg-page: #fbfbf9;
   --bg-elevated: #f3f1ec;
-  --bg-glass: rgba(251, 251, 249, 0.78);
+  --bg-glass: rgba(251, 251, 249, 0.92);
   --ink-primary: #1d1d1f;
   --ink-secondary: #6e6e73;
   --ink-tertiary: #86868b;
@@ -17,7 +17,7 @@
 [data-theme="darkroom"] {
   --bg-page: #0e0e10;
   --bg-elevated: #17171a;
-  --bg-glass: rgba(14, 14, 16, 0.78);
+  --bg-glass: rgba(14, 14, 16, 0.92);
   --ink-primary: #f5f5f7;
   --ink-secondary: #a1a1a6;
   --ink-tertiary: #7c7c82;

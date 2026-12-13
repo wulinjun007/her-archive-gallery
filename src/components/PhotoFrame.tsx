@@ -11,7 +11,9 @@ interface PhotoFrameProps {
   customDate?: string
   customLocation?: string
   priority?: boolean
+  leadFrame?: boolean
   aspectClass?: string
+  containOnWide?: boolean
   showIndexBadge?: boolean
   showExifFooter?: boolean
   onSelect: (photo: ArchivePhoto) => void
@@ -24,7 +26,9 @@ export function PhotoFrame({
   customDate,
   customLocation,
   priority = false,
+  leadFrame = false,
   aspectClass,
+  containOnWide = false,
   showIndexBadge = false,
   showExifFooter = false,
   onSelect,
@@ -52,12 +56,19 @@ export function PhotoFrame({
     setLiveActive(false)
   }
 
+  const isWidePanorama = containOnWide && photo.aspectRatio > 1.5
+  const imgSrcSet = customImageUrl || leadFrame ? undefined : `${thumbSrc} 640w, ${mainSrc} 1280w`
+  const imgSizes = leadFrame
+    ? '(max-width: 768px) 94vw, 920px'
+    : '(max-width: 768px) 94vw, (max-width: 1280px) 46vw, 620px'
+
   return (
     <motion.article
       layout
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+      whileTap={{ scale: 0.988 }}
+      transition={{ type: 'spring', stiffness: 280, damping: 30 }}
       className="group relative flex flex-col"
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
@@ -76,15 +87,17 @@ export function PhotoFrame({
         <div className={aspectClass ? `relative w-full ${aspectClass}` : 'relative h-full w-full'}>
           <img
             src={mainSrc}
-            srcSet={customImageUrl ? undefined : `${thumbSrc} 640w, ${mainSrc} 1280w`}
-            sizes="(max-width: 768px) 94vw, (max-width: 1280px) 46vw, 620px"
+            srcSet={imgSrcSet}
+            sizes={imgSizes}
             width={photo.width}
             height={photo.height}
             alt={`${displayTitle} — ${displayLocation} (${displayDate})`}
             loading={priority ? 'eager' : 'lazy'}
             decoding={priority ? 'sync' : 'async'}
             fetchPriority={priority ? 'high' : 'auto'}
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+            className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.025] ${
+              isWidePanorama ? 'object-contain p-2' : 'object-cover object-top'
+            }`}
           />
 
           {hasLive && photo.liveVideo && (

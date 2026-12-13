@@ -40,6 +40,7 @@ export function WallViews({ mode, photos, profile, onSelect }: WallViewsProps) {
             customDate={leadOv?.date}
             customLocation={leadOv?.location}
             priority
+            leadFrame
             aspectClass={lead.aspectRatio > 1 ? 'aspect-[16/10]' : 'aspect-[4/3]'}
             showIndexBadge
             onSelect={onSelect}
@@ -101,6 +102,7 @@ export function WallViews({ mode, photos, profile, onSelect }: WallViewsProps) {
                 customLocation={ov?.location}
                 priority={idx < 4}
                 aspectClass="aspect-[4/5]"
+                containOnWide
                 showIndexBadge
                 showExifFooter
                 onSelect={onSelect}
