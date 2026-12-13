@@ -61,28 +61,43 @@ export function WallViews({ mode, photos, profile, onSelect }: WallViewsProps) {
           </div>
         </div>
 
-        {/* Variable-ratio asymmetric masonry for the rest */}
-        {rest.length > 0 && (
-          <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
-            {rest.map((photo, idx) => {
-              const ov = profile.photos[photo.id]
-              return (
-                <div key={photo.id} className="break-inside-avoid">
-                  <PhotoFrame
-                    photo={photo}
-                    customImageUrl={ov?.customDataUrl}
-                    customTitle={ov?.title}
-                    customDate={ov?.date}
-                    customLocation={ov?.location}
-                    priority={idx < 2}
-                    showExifFooter={idx % 2 === 0}
-                    onSelect={onSelect}
-                  />
+        {/* Height-balanced 3-column editorial masonry (prevents column overhang) */}
+        {rest.length > 0 && (() => {
+          const cols: ArchivePhoto[][] = [[], [], []]
+          const heights = [0, 0, 0]
+          for (const item of rest) {
+            const minIdx = heights.indexOf(Math.min(...heights))
+            cols[minIdx].push(item)
+            heights[minIdx] += 1 / Math.max(0.5, item.aspectRatio)
+          }
+          return (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {cols.map((colItems, colIdx) => (
+                <div
+                  key={colIdx}
+                  className={`flex flex-col gap-6 ${colIdx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+                >
+                  {colItems.map((photo, idx) => {
+                    const ov = profile.photos[photo.id]
+                    return (
+                      <PhotoFrame
+                        key={photo.id}
+                        photo={photo}
+                        customImageUrl={ov?.customDataUrl}
+                        customTitle={ov?.title}
+                        customDate={ov?.date}
+                        customLocation={ov?.location}
+                        priority={colIdx < 2 && idx === 0}
+                        showExifFooter={idx % 2 === 0}
+                        onSelect={onSelect}
+                      />
+                    )
+                  })}
                 </div>
-              )
-            })}
-          </div>
-        )}
+              ))}
+            </div>
+          )
+        })()}
       </div>
     )
   }
