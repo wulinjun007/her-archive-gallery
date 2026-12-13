@@ -47,6 +47,10 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = darkroom ? 'darkroom' : 'paper'
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', darkroom ? '#0E0E10' : '#FBFBF9')
+    }
   }, [darkroom])
 
   const handleProfileUpdate = (next: SiteProfileOverride) => {
@@ -113,7 +117,7 @@ export function App() {
             <p className="text-xs font-medium tracking-[0.16em] text-[var(--accent)]">
               {profile.anniversaryLabel}
             </p>
-            <h1 className="font-editorial mt-4 text-[clamp(2.2rem,5vw,3.9rem)] font-normal leading-[1.12] tracking-tight text-[var(--ink-primary)]">
+            <h1 className="font-editorial mt-4 text-[clamp(2.2rem,4.8vw,3.85rem)] font-normal leading-[1.12] tracking-[-0.025em] text-[var(--ink-primary)]">
               把你的每一种现场，
               <br />
               装进同一座四季房间。

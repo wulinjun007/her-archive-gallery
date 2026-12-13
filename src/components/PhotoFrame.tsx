@@ -112,16 +112,16 @@ export function PhotoFrame({
 
           <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-3.5">
             {showIndexBadge ? (
-              <span className="tabular-nums rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tracking-wider text-white/90 backdrop-blur-md">
+              <span className="apple-specular-glass tabular-nums rounded-full px-2.5 py-1 text-[11px] font-medium tracking-wider text-white/95">
                 {String(photo.index).padStart(2, '0')}
               </span>
             ) : (
               <span />
             )}
             {hasLive && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tracking-wide text-white/95 backdrop-blur-md">
+              <span className="apple-specular-glass inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tracking-wide text-white">
                 <Disc className={`h-3 w-3 ${liveActive ? 'animate-spin' : ''}`} />
-                LIVE
+                实况
               </span>
             )}
           </div>
