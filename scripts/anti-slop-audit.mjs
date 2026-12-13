@@ -39,8 +39,8 @@ const RULES = [
   {
     id: 'saas-cliche-copy',
     severity: 'error',
-    desc: 'SaaS/AI cliché filler copy ("10x faster", "99.9% uptime", "Feature One", "Lorem ipsum", "Revolutionize")',
-    regex: /(10x faster|99\.9% uptime|Feature One|Lorem ipsum|Revolutionize|Unlock the power|AI-powered magic)/i,
+    desc: 'SaaS/AI cliché filler copy in EN or ZH ("10x faster", "99.9% uptime", "一站式", "极致体验", "赋能", "打造")',
+    regex: /(10x faster|99\.9% uptime|Feature One|Lorem ipsum|Revolutionize|Unlock the power|AI-powered magic|一站式|极致体验|智能赋能|全面升级|完美呈现)/i,
   },
   {
     id: 'pulse-status-dot',

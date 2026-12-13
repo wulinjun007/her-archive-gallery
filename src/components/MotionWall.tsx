@@ -10,15 +10,15 @@ export function MotionWall() {
     <section id="motion-wall" className="mt-24 border-t border-[var(--hairline)] pt-16">
       <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-medium tracking-[0.18em] text-[var(--accent)] uppercase">
-            Motion & Live Moments
+          <p className="tabular-nums text-xs font-medium tracking-[0.16em] text-[var(--accent)]">
+            04 · 移动影像与实况瞬间
           </p>
           <h2 className="font-editorial mt-2 text-3xl font-normal tracking-tight text-[var(--ink-primary)] sm:text-4xl">
             声影与动态时刻
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
-          静态照片之外，保留风声、灯光呼吸与现场映像。本地 MP4 实况默认静音流畅加载；官方长视频采用点击后按需载入，不拖慢首屏。
+          静态照片之外，保留海风、现场灯光与快门前后四秒的呼吸。短片在浏览器内顺滑静音播映，长片点击后才加载。
         </p>
       </div>
 

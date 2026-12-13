@@ -26,7 +26,7 @@ export interface SiteProfileOverride {
 export const DEFAULT_PROFILE: SiteProfileOverride = {
   herName: '她的四季',
   dedicationLine: '从早安时的日光到散场后的晚风，把你走过的每一种现场留在同一座房间里。',
-  anniversaryLabel: '私人影像志 · 公开形象暂代（可本地一键替换为她的真实照片）',
+  anniversaryLabel: '私人影像志 · 暂用公开舞台与肖像帧作占位',
   photos: {},
 }
 

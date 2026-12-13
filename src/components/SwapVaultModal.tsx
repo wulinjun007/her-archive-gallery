@@ -65,14 +65,14 @@ export function SwapVaultModal({
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--hairline)] pb-4">
           <div>
-            <p className="text-xs font-medium tracking-widest text-[var(--accent)] uppercase">
-              Local-Only Private Vault
+            <p className="text-xs font-medium tracking-[0.14em] text-[var(--accent)]">
+              本地私密工作台
             </p>
             <h2 className="font-editorial mt-1 text-2xl text-[var(--ink-primary)]">
-              本地私密替换为她的真实照片
+              把占位图换成她的真实照片
             </h2>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              所有文件仅在你的浏览器本地内存与 localStorage 中生效，绝不上传至任何服务器。
+              所有照片只保存在当前浏览器的本地存储里，不经过任何外部服务器。
             </p>
           </div>
           <button

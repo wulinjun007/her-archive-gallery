@@ -75,7 +75,7 @@ export function App() {
               {profile.herName}
             </span>
             <span className="hidden text-[11px] text-[var(--ink-tertiary)] sm:inline">
-              · 全场景私人影像馆
+              · 私人影集
             </span>
           </div>
 
@@ -164,7 +164,7 @@ export function App() {
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-6 text-white">
                 <p className="tabular-nums text-[11px] tracking-widest text-white/75">
-                  FEATURED · {heroPhoto.date}
+                  卷首定格 · {heroPhoto.date}
                 </p>
                 <p className="font-editorial mt-1 text-xl">
                   {heroOverride?.title || heroPhoto.title}

@@ -27,25 +27,61 @@ export function WallViews({ mode, photos, profile, onSelect }: WallViewsProps) {
   }
 
   if (mode === 'editorial') {
+    const [lead, ...rest] = photos
+    const leadOv = profile.photos[lead.id]
     return (
-      <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
-        {photos.map((photo, idx) => {
-          const ov = profile.photos[photo.id]
-          return (
-            <div key={photo.id} className="break-inside-avoid">
-              <PhotoFrame
-                photo={photo}
-                customImageUrl={ov?.customDataUrl}
-                customTitle={ov?.title}
-                customDate={ov?.date}
-                customLocation={ov?.location}
-                priority={idx < 3}
-                showExifFooter={idx % 3 === 0}
-                onSelect={onSelect}
-              />
-            </div>
-          )
-        })}
+      <div className="space-y-8">
+        {/* Curated Asymmetric Lead Spread (Kinfolk / Apple Editorial rhythm) */}
+        <div className="grid items-end gap-6 border-b border-[var(--hairline)] pb-10 lg:grid-cols-[1.35fr_0.65fr]">
+          <PhotoFrame
+            photo={lead}
+            customImageUrl={leadOv?.customDataUrl}
+            customTitle={leadOv?.title}
+            customDate={leadOv?.date}
+            customLocation={leadOv?.location}
+            priority
+            aspectClass={lead.aspectRatio > 1 ? 'aspect-[16/10]' : 'aspect-[4/3]'}
+            showIndexBadge
+            onSelect={onSelect}
+          />
+          <div className="flex flex-col justify-end lg:pb-2">
+            <p className="tabular-nums text-[11px] tracking-[0.16em] text-[var(--accent)]">
+              OPENING PLATE · {String(lead.index).padStart(2, '0')}
+            </p>
+            <h3 className="font-editorial mt-2 text-2xl font-normal leading-snug text-[var(--ink-primary)]">
+              {leadOv?.title || lead.title}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {leadOv?.note || lead.note}
+            </p>
+            <p className="tabular-nums mt-4 text-xs text-[var(--ink-tertiary)]">
+              {leadOv?.date || lead.date} · {leadOv?.location || lead.location}
+            </p>
+          </div>
+        </div>
+
+        {/* Variable-ratio asymmetric masonry for the rest */}
+        {rest.length > 0 && (
+          <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
+            {rest.map((photo, idx) => {
+              const ov = profile.photos[photo.id]
+              return (
+                <div key={photo.id} className="break-inside-avoid">
+                  <PhotoFrame
+                    photo={photo}
+                    customImageUrl={ov?.customDataUrl}
+                    customTitle={ov?.title}
+                    customDate={ov?.date}
+                    customLocation={ov?.location}
+                    priority={idx < 2}
+                    showExifFooter={idx % 2 === 0}
+                    onSelect={onSelect}
+                  />
+                </div>
+              )
+            })}
+          </div>
+        )}
       </div>
     )
   }
